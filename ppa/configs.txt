@@ -1,0 +1,9 @@
+# NAME TOP CLK_NS PARAMS (comma-separated NAME=VALUE, or - for the defaults)
+hist_s8_c32 stream_histogram 2.5 SYM_W=8,CNT_W=32
+hist_s11_c32 stream_histogram 2.5 SYM_W=11,CNT_W=32
+hist_s16_c32 stream_histogram 2.5 SYM_W=16,CNT_W=32
+hist_s8_c16 stream_histogram 2.5 SYM_W=8,CNT_W=16
+split_bf16 field_split 2.0 FORMAT=2
+bf16_exp fp_field_histogram 2.5 FORMAT=2,FIELD=1,CNT_W=32
+bf16_sign_exp fp_field_histogram 2.5 FORMAT=2,FIELD=3,CNT_W=32
+fp16_man fp_field_histogram 2.5 FORMAT=1,FIELD=2,CNT_W=32
