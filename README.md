@@ -82,19 +82,23 @@ Counters saturate at 2^CNT_W − 1. Reset is synchronous and active high.
 <!-- PPA-TABLE:BEGIN -->
 | Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |
 |---|---|--:|--:|--:|--:|--:|--:|
-| `hist_s8_c32` | SYM_W=8, CNT_W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `hist_s11_c32` | SYM_W=11, CNT_W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `hist_s16_c32` | SYM_W=16, CNT_W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `hist_s8_c16` | SYM_W=8, CNT_W=16 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `split_bf16` | FORMAT=2 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `bf16_exp` | FORMAT=2, FIELD=1, CNT_W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `bf16_sign_exp` | FORMAT=2, FIELD=3, CNT_W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `fp16_man` | FORMAT=1, FIELD=2, CNT_W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
+| `hist_s8_c32` | SYM_W=8, CNT_W=32 | 127 | 244 | 0 | 0 | 558 | 22 |
+| `hist_s11_c32` | SYM_W=11, CNT_W=32 | 136 | 265 | 2 | 0 | 511 | 30 |
+| `hist_s16_c32` | SYM_W=16, CNT_W=32 | 372 | 421 | 58 | 0 | 286 | 162 |
+| `hist_s8_c16` | SYM_W=8, CNT_W=16 | 97 | 164 | 0 | 0 | 558 | 13 |
+| `split_bf16` | FORMAT=2 | 14 | 38 | 0 | 0 | 784 | 1 |
+| `bf16_exp` | FORMAT=2, FIELD=1, CNT_W=32 | 135 | 264 | 0 | 0 | 558 | 23 |
+| `bf16_sign_exp` | FORMAT=2, FIELD=3, CNT_W=32 | 138 | 274 | 0 | 0 | 558 | 22 |
+| `fp16_man` | FORMAT=1, FIELD=2, CNT_W=32 | 143 | 282 | 1 | 0 | 558 | 22 |
 
-- **Vivado**: Vivado, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).
 - **Dynamic power** is Vivado's vectorless estimate at the constrained clock, so compare it between configurations, not against measurements.
 - n/a means the run is missing or failed. Raw tool reports are not committed; the parsed CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
+
+![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
+
+Seven of the eight configurations meet their clock constraint, and the 8-bit and field histograms are limited by the block-RAM and clock pulse-width limit of the device (558 MHz at the 2.5 ns constraint), not by a logic path. The 16-bit histogram is the exception: its 65,536-entry table of 32-bit counters takes 58 block RAMs, and it reaches 286 MHz against the 400 MHz constraint. The field splitter alone is 14 LUTs.
 
 ## Verification
 
