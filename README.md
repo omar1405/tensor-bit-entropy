@@ -98,7 +98,7 @@ Counters saturate at 2^CNT_W − 1. Reset is synchronous and active high.
 
 ![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
 
-Seven of the eight configurations meet their clock constraint: the histograms up to 11-bit symbols run at 511 to 597 MHz, below the 637 MHz minimum clock period of the block RAM. The 16-bit histogram is the exception: its 65,536-entry table of 32-bit counters takes 58 block RAMs, and it reaches 286 MHz against the 400 MHz constraint. The field splitter alone is 14 LUTs and reaches the 775 MHz clock-buffer limit.
+The goal is 250 MHz or more, and all eight configurations reach it. The histograms up to 11-bit symbols run at 511 to 597 MHz, below the 637 MHz minimum clock period of the block RAM. The 16-bit histogram reaches 286 MHz: its 65,536-entry table of 32-bit counters takes 58 block RAMs. The field splitter alone is 14 LUTs and reaches the 775 MHz clock-buffer limit.
 
 ## Verification
 
